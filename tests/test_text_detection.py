@@ -9,7 +9,10 @@ from unittest.mock import patch, MagicMock
 import sys
 import os
 # Adjust the path to include the src directory to avoid import headache
-sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src')))   
+src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src'))
+print(src_path)
+if src_path not in sys.path:
+    sys.path.insert(0, src_path)
 
 from text_detection.ocr import TextDetector
 
@@ -34,8 +37,7 @@ class TestTextDetector(unittest.TestCase):
         """
         Test the detect_text method.
         """
-        image_path = "../../_assets/blackboard.jpg"
-        # expected_result = ["Sample text"]
+        image_path = "../_assets/blackboard.jpg"
         result = self.detector.detect_text(image_path)
 
         # Print result
