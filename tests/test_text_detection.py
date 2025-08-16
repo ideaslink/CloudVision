@@ -10,7 +10,6 @@ import sys
 import os
 # Adjust the path to include the src directory to avoid import headache
 src_path = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'src'))
-print(src_path)
 if src_path not in sys.path:
     sys.path.insert(0, src_path)
 
@@ -43,6 +42,7 @@ class TestTextDetector(unittest.TestCase):
         # Print result
         print(f"Detected text: {result}")
         for text in result:
+            print(f"bounding_poly: {text.bounding_poly.vertices[0]}")
             print(f"Description: {text.description}")
 
         # Check result

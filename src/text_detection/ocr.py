@@ -5,6 +5,7 @@ This module provides functionality for Optical Character Recognition (OCR) using
 """
 
 from google.cloud import vision
+import matplotlib.pyplot as plt
 
 class TextDetector:
     """
@@ -37,4 +38,26 @@ class TextDetector:
         if response.error.message:
             raise Exception(f"Error during text detection: {response.error.message}")
         
-        return response.text_annotations
+        result = response.text_annotations
+
+        # plot bounding boxes
+        plt.imshow(plt.imread(image_path))
+        ax = plt.gca()
+        for text in result:
+            vertices = text.bounding_poly.vertices
+            # Create a rectangle for each detected text
+            rect = plt.Rectangle((vertices[0].x, vertices[0].y),
+                                 vertices[2].x - vertices[0].x,
+                                 vertices[2].y - vertices[0].y,
+                                 linewidth=2, edgecolor='cyan', facecolor='none')
+            ax.add_patch(rect)
+            # print text description
+            plt.annotate(text.description, xy=(vertices[0].x, vertices[0].y), color='cyan')
+        plt.axis('off')
+        plt.show()
+
+        # for text in result:
+        #     print(f"bounding_poly: {text.bounding_poly.vertices[0]}")
+        #     print(f"Description: {text.description}")
+
+        return result
