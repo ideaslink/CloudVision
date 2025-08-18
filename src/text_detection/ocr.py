@@ -43,7 +43,12 @@ class TextDetector:
         # plot bounding boxes
         plt.imshow(plt.imread(image_path))
         ax = plt.gca()
+        toskip = True
         for text in result:
+            # skip first result (group)
+            if toskip:
+                toskip = False
+                continue
             vertices = text.bounding_poly.vertices
             # Create a rectangle for each detected text
             rect = plt.Rectangle((vertices[0].x, vertices[0].y),
@@ -55,9 +60,5 @@ class TextDetector:
             plt.annotate(text.description, xy=(vertices[0].x, vertices[0].y), color='cyan')
         plt.axis('off')
         plt.show()
-
-        # for text in result:
-        #     print(f"bounding_poly: {text.bounding_poly.vertices[0]}")
-        #     print(f"Description: {text.description}")
 
         return result

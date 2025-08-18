@@ -40,9 +40,8 @@ class TestTextDetector(unittest.TestCase):
         result = self.detector.detect_text(image_path)
 
         # Print result
-        print(f"Detected text: {result}")
         for text in result:
-            print(f"bounding_poly: {text.bounding_poly.vertices[0]}")
+            # print(f"bounding_poly: {text.bounding_poly.vertices[0]}")
             print(f"Description: {text.description}")
 
         # Check result
