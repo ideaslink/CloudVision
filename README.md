@@ -3,17 +3,20 @@ Vision related applications: Text detection ...
 
 # Screenshot
 ## Text detection
+Detect texts from an image and generate a correspoonding plot
+
+**image used**
+![Sample](src/shared/blackboard.jpg)
 
 __Result:__
-![Results]()
-
+![Results](src/shared/text_detection_result.png)
 
 # Description
 
 Various applications of computer vision 
 
-- text detection
-- and more
+- detect texts
+- visualize the output
 
 # Tools 
 
